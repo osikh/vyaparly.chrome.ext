@@ -11,6 +11,9 @@
     "http://vyaparly.local/*",
     "https://vyaparly.local/*"
   ],
+  "action": {
+    "default_icon": { "128": "assets/logo.png" }
+  },
   "background": {
     "service_worker": "background.js"
   },

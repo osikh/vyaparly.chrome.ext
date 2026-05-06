@@ -25,8 +25,7 @@ const WA_API = (() => {
 
     if (res.status === 401) {
       chrome.storage.local.remove(['token', 'waEmail']);
-      window.waToken = null;
-      if (typeof focusSidebarConnect === 'function') focusSidebarConnect();
+      // storage.onChanged in content.js handles UI reset
       throw new Error(`Session expired. Reconnect via ${CONFIG.BASE_URL}.`);
     }
 

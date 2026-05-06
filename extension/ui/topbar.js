@@ -96,6 +96,12 @@ function injectTopbar() {
   });
 }
 
+function setTopbarUser(email) {
+  const el = document.getElementById('wa-user-name');
+  if (!el) return;
+  el.textContent = email || 'Not Connected';
+}
+
 // ── Helpers ──────────────────────────────────────────────
 
 function _mobileFieldHtml(senderVal) {

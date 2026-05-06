@@ -180,6 +180,25 @@ async function init() {
 
   bootExtension(); // always boot — sidebar shows connect panel when not connected
 
+  // Re-sync when WhatsApp tab comes back to foreground (storage events can be
+  // missed while the tab is hidden and Chrome throttles background content scripts)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    chrome.storage.local.get(['token', 'waEmail'], ({ token, waEmail }) => {
+      const wasConnected = !!window.waToken;
+      const isConnected  = !!token;
+      window.waToken = token || null;
+      if (isConnected === wasConnected) return; // no change, leave UI alone
+      if (isConnected) {
+        if (typeof setTopbarUser === 'function') setTopbarUser(waEmail || 'Account');
+        if (typeof setSidebarPanel === 'function') setSidebarPanel(null);
+      } else {
+        if (typeof setTopbarUser === 'function') setTopbarUser(null);
+        if (typeof focusSidebarConnect === 'function') focusSidebarConnect();
+      }
+    });
+  });
+
   // React when dashboard connects/disconnects the extension
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
@@ -188,14 +207,13 @@ async function init() {
     window.waToken = changes.token.newValue || null;
 
     if (window.waToken) {
-      // Just connected — refresh sidebar and topbar user display
-      const email = changes.waEmail?.newValue || '';
-      const nameEl = document.getElementById('wa-user-name');
-      if (nameEl) nameEl.textContent = email || 'Account';
+      chrome.storage.local.get('waEmail', ({ waEmail }) => {
+        if (typeof setTopbarUser === 'function') setTopbarUser(waEmail || 'Account');
+      });
       if (typeof setSidebarPanel === 'function') setSidebarPanel(null);
       if (typeof showToast === 'function') showToast('Connected to VyaparLy!');
     } else {
-      // Disconnected
+      if (typeof setTopbarUser === 'function') setTopbarUser(null);
       if (typeof focusSidebarConnect === 'function') focusSidebarConnect();
     }
   });
