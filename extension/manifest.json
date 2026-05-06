@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "VyaparLy Assistant",
+  "version": "0.2",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "http://localhost:8000/*",
+    "https://dev.vyaparly.com/*",
+    "https://vyaparly.com/*",
+    "http://vyaparly.local/*",
+    "https://vyaparly.local/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": [
+        "config.js",
+        "api.js",
+        "auth.js",
+        "ui/modal.js",
+        "ui/tags.js",
+        "ui/sidebar.js",
+        "ui/topbar.js",
+        "ui/notification.js",
+        "ui/commandPalette.js",
+        "ui/classifier.js",
+        "ui/eventCard.js",
+        "content.js"
+      ],
+      "css": ["styles.css"]
+    },
+    {
+      "matches": [
+        "https://dev.vyaparly.com/*",
+        "https://vyaparly.com/*",
+        "http://vyaparly.local/*",
+        "https://vyaparly.local/*"
+      ],
+      "js": ["config.js", "bridge.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/logo-name.png", "assets/logo.png"],
+      "matches": ["https://web.whatsapp.com/*"]
+    }
+  ],
+  "icons": {
+    "128": "assets/logo.png"
+  }
+}
