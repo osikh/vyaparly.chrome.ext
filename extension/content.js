@@ -141,6 +141,9 @@ function attachObserverTo(target, chatName) {
 
   activeObserver.observe(target, { childList: true, subtree: true });
   console.log('[WA Assistant] Observer attached — chat:', chatName);
+
+  // Extract contact info for personal/business chats (skips groups automatically)
+  setTimeout(() => extractContactInfo(chatName), 2000);
 }
 
 function observeMessages() {

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "VyaparLy Assistant",
   "version": "0.2",
-  "permissions": ["storage", "alarms"],
+  "permissions": ["storage", "alarms", "tabs"],
   "host_permissions": [
     "https://web.whatsapp.com/*",
     "http://localhost:8000/*",
@@ -12,7 +12,8 @@
     "https://vyaparly.local/*"
   ],
   "action": {
-    "default_icon": { "128": "assets/logo.png" }
+    "default_icon": { "128": "assets/logo.png" },
+    "default_popup": "popup.html"
   },
   "background": {
     "service_worker": "background.js"
@@ -32,9 +33,21 @@
         "ui/commandPalette.js",
         "ui/classifier.js",
         "ui/eventCard.js",
+        "ui/contactInfo.js",
         "content.js"
       ],
       "css": ["styles.css"]
+    },
+    {
+      "matches": [
+        "https://www.amazon.com/*",
+        "https://www.amazon.in/*",
+        "https://www.amazon.co.uk/*",
+        "https://www.amazon.ae/*",
+        "https://www.amazon.com.au/*"
+      ],
+      "js": ["ecomExtractor/amazon.js", "ecomExtractor/index.js"],
+      "run_at": "document_idle"
     },
     {
       "matches": [
